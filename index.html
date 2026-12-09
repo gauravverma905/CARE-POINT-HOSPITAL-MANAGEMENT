@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2545">
+  <title>CarePoint | Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">✚</div><div><b>CarePoint</b><small>Hospital Management</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-link" data-page="patients"><span>♙</span> Patients</button>
+    <button class="nav-link" data-page="doctors"><span>⚕</span> Doctors</button>
+    <button class="nav-link" data-page="appointments"><span>▣</span> Appointments</button>
+    <button class="nav-link" data-page="billing"><span>₹</span> Billing & Receipts</button>
+    <button class="nav-link" data-page="team"><span>♧</span> Project Team</button>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><b>Care made simpler</b><p>A student project demo for organized hospital records.</p></div><div class="profile"><div class="avatar">GS</div><div><b>Gaurav Singh</b><small>Lead Developer</small></div><span class="online-dot"></span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="pageCrumb">Dashboard</b></div><div class="top-actions"><span class="today" id="today"></span><div class="top-avatar">GS</div></div></header>
+    <section class="page active" id="dashboard">
+      <div class="welcome"><div><div class="eyebrow">HOSPITAL OVERVIEW · PROJECT DEMO</div><h1>Good day, Gaurav <span>✦</span></h1><p>Your CarePoint workspace is ready. Here’s the latest overview.</p></div><button class="primary" data-go="appointments">＋ Book appointment</button></div>
+      <div class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon blue">♙</span></div><strong id="statPatients">0</strong><small><i class="green-text">● Live demo data</i></small></article>
+        <article class="stat-card"><div class="stat-top"><span>Doctors available</span><span class="stat-icon purple">⚕</span></div><strong id="statDoctors">3</strong><small>Across 3 departments</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Appointments</span><span class="stat-icon orange">▣</span></div><strong id="statAppointments">0</strong><small>All scheduled records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Estimated billing</span><span class="stat-icon green">₹</span></div><strong id="statBilling">₹0</strong><small>Demo calculations only</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Common tasks at your fingertips</p></div><span class="subtle-pill">SHORTCUTS</span></div><div class="quick-grid">
+          <button class="quick-action" data-go="patients"><span class="quick-icon q-blue">＋</span><b>Register patient</b><small>Add a new patient record</small></button>
+          <button class="quick-action" data-go="appointments"><span class="quick-icon q-purple">▣</span><b>Book appointment</b><small>Schedule a consultation</small></button>
+          <button class="quick-action" data-go="doctors"><span class="quick-icon q-green">⚕</span><b>View doctors</b><small>Browse departments and fees</small></button>
+          <button class="quick-action" data-go="billing"><span class="quick-icon q-orange">₹</span><b>Create bill</b><small>Calculate a sample receipt</small></button>
+        </div></article>
+        <article class="panel notice-panel"><div class="panel-head"><div><h2>System snapshot</h2><p>What this project can do</p></div><span class="pulse">●</span></div><div class="snapshot-row"><span class="snapshot-icon">✓</span><div><b>Patient records</b><small>Register and search patient details</small></div><span class="tag">Ready</span></div><div class="snapshot-row"><span class="snapshot-icon">✓</span><div><b>Doctor directory</b><small>Departments and consultation fees</small></div><span class="tag">Ready</span></div><div class="snapshot-row"><span class="snapshot-icon">✓</span><div><b>Appointment booking</b><small>Connect patients with doctors</small></div><span class="tag">Ready</span></div><div class="snapshot-row"><span class="snapshot-icon">✓</span><div><b>Billing calculator</b><small>Generate a printable demo receipt</small></div><span class="tag">Ready</span></div></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-head"><div><h2>Recent appointments</h2><p>Latest bookings added to this demo</p></div><button class="text-btn" data-go="appointments">View all →</button></div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">No appointments yet. Book your first demo appointment.</td></tr></tbody></table></div></article>
+      <div class="disclaimer">Educational demonstration only · Do not enter real patient or medical information.</div>
+    </section>
+    <section class="page" id="patients">
+      <div class="page-heading"><div><div class="eyebrow">PATIENT MANAGEMENT</div><h1>Patients</h1><p>Register, find and manage demo patient records.</p></div><button class="primary" id="addPatientBtn">＋ Add patient</button></div>
+      <article class="panel"><div class="panel-head"><div><h2>Patient directory</h2><p id="patientCount">0 records</p></div><input class="search" id="patientSearch" placeholder="⌕  Search name or patient ID"></div><div class="table-wrap"><table><thead><tr><th>PATIENT ID</th><th>NAME</th><th>AGE</th><th>GENDER</th><th>CONTACT</th><th>BLOOD GROUP</th></tr></thead><tbody id="patientRows"></tbody></table></div></article>
+    </section>
+    <section class="page" id="doctors">
+      <div class="page-heading"><div><div class="eyebrow">MEDICAL DIRECTORY</div><h1>Our doctors</h1><p>Explore the specialists available in this sample hospital.</p></div><span class="subtle-pill">3 SPECIALISTS</span></div>
+      <div class="doctor-grid" id="doctorCards"></div>
+      <article class="panel info-strip"><b>Note:</b> Doctor names, departments and consultation fees are sample records created for this school project.</article>
+    </section>
+    <section class="page" id="appointments">
+      <div class="page-heading"><div><div class="eyebrow">SCHEDULE MANAGEMENT</div><h1>Appointments</h1><p>Connect a registered patient with an available doctor.</p></div><button class="primary" id="addAppointmentBtn">＋ New appointment</button></div>
+      <article class="panel"><div class="panel-head"><div><h2>Appointment schedule</h2><p>All demo bookings</p></div><input class="search" id="appointmentSearch" placeholder="⌕  Search appointment"></div><div class="table-wrap"><table><thead><tr><th>APPT. ID</th><th>PATIENT</th><th>DOCTOR</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="appointmentRows"></tbody></table></div></article>
+    </section>
+    <section class="page" id="billing">
+      <div class="page-heading"><div><div class="eyebrow">PAYMENTS & RECEIPTS</div><h1>Billing desk</h1><p>Prepare a simple consultation and diagnostic cost estimate.</p></div><span class="subtle-pill">INR · ₹</span></div>
+      <div class="billing-layout"><article class="panel"><div class="panel-head"><div><h2>Create a bill</h2><p>Choose a patient and enter sample charges</p></div></div><form id="billForm" class="form-grid"><label class="full">Patient<select id="billPatient" required><option value="">Select patient</option></select></label><label class="full">Appointment<select id="billAppointment"><option value="">Optional — select appointment</option></select></label><label>Diagnostic charges (₹)<input id="diagnostic" type="number" min="0" value="350" required></label><label>Medicine charges (₹)<input id="medicine" type="number" min="0" value="220" required></label><label class="full">Additional room charges (₹)<input id="room" type="number" min="0" value="0" required></label><button class="primary full" type="submit">Calculate & generate receipt →</button></form></article><article class="receipt panel" id="receipt"><div class="receipt-logo">✚</div><div class="eyebrow">CAREPOINT HOSPITAL</div><h2>Billing receipt</h2><p class="receipt-muted">Your receipt preview will appear here.</p><div class="receipt-placeholder">₹<small>Choose a patient and calculate a bill</small></div><div class="disclaimer">This is a sample calculation for educational use.</div></article></div>
+    </section>
+    <section class="page" id="team">
+      <div class="page-heading"><div><div class="eyebrow">THE PEOPLE BEHIND CAREPOINT</div><h1>Project team</h1><p>Five team members working together through planning, design, development, testing and presentation.</p></div><span class="subtle-pill">CLASS X · IT (402)</span></div>
+      <article class="team-lead panel"><div class="lead-mark">AS</div><div class="lead-copy"><span class="role-chip">PROJECT LEADER</span><h2>Arjun Sharma</h2><p>Team leadership, project planning, ideas and coordination across the shared project.</p></div><div class="lead-number">19 <small>ROLL NO.</small></div></article>
+      <div class="team-grid">
+        <article class="team-card"><div class="team-card-top"><div class="team-avatar">GS</div><span class="role-chip">LEAD DEVELOPER</span></div><h3>Gaurav Singh</h3><p>Main website development, HTML, CSS, JavaScript, SQL schema preparation, integration, design and final testing.</p><small>ROLL NO. 01 · PRIMARY DEVELOPMENT</small></article>
+        <article class="team-card"><div class="team-card-top"><div class="team-avatar avatar-vivek">VR</div><span class="role-chip">UI / DESIGN CONTRIBUTOR</span></div><h3>Vivek Rathore</h3><p>Interface design suggestions, page layout feedback and visual presentation support.</p><small>ROLL NO. 24 · DESIGN SUPPORT</small></article>
+        <article class="team-card"><div class="team-card-top"><div class="team-avatar avatar-yuvraj">Y</div><span class="role-chip">TESTING CONTRIBUTOR</span></div><h3>Yuvraj</h3><p>Checking website features, testing forms, identifying errors and suggesting improvements.</p><small>ROLL NO. 29 · TESTING SUPPORT</small></article>
+        <article class="team-card"><div class="team-card-top"><div class="team-avatar avatar-tejpal">T</div><span class="role-chip">DOCUMENTATION & COORDINATION</span></div><h3>Tejpal</h3><p>Organising project material, coordinating team tasks and helping prepare the final submission.</p><small>ROLL NO. 13 · DOCUMENTATION SUPPORT</small></article>
+      </div>
+      <article class="panel team-note"><div class="eyebrow">OUR SHARED WORKFLOW</div><h2>Plan → Design → Develop → Test → Present</h2><p>Arjun leads the team and coordinates the project. Gaurav handles the main technical development and integration. Vivek contributes design feedback, Yuvraj supports testing and Tejpal helps organise documentation and submission material. All five members contribute to the completion and presentation of CarePoint.</p></article>
+      <div class="disclaimer">CarePoint is presented as a collaborative five-member school project. Roll numbers are shown for identification; Class and Section are to be filled in on the printed project file.</div>
+    </section>
+    <footer>CarePoint Hospital Management System <span>Five-member team project · Class X · IT (402)</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="patientModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW RECORD</div><h2>Register patient</h2></div><button class="close" data-close="patientModal">×</button></div><form id="patientForm" class="form-grid"><label>Patient ID<input id="pId" required type="number" min="1" placeholder="e.g. 1004"></label><label>Full name<input id="pName" required maxlength="50" placeholder="Patient name"></label><label>Age<input id="pAge" required type="number" min="1" max="120"></label><label>Gender<select id="pGender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label><label>Contact number<input id="pContact" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></label><label>Blood group<select id="pBlood"><option>Unknown</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><button class="primary full" type="submit">Save patient record</button></form></div></div>
+<div class="modal-backdrop" id="appointmentModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">NEW BOOKING</div><h2>Book appointment</h2></div><button class="close" data-close="appointmentModal">×</button></div><form id="appointmentForm" class="form-grid"><label class="full">Patient<select id="aPatient" required><option value="">Select registered patient</option></select></label><label class="full">Doctor<select id="aDoctor" required><option value="">Select doctor</option></select></label><label class="full">Appointment date<input id="aDate" type="date" required></label><button class="primary full" type="submit">Confirm appointment</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
